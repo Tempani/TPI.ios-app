@@ -1,0 +1,4 @@
+#include "Shared.xcconfig"
+
+TEMPANI_API_ENVIRONMENT = development
+TEMPANI_API_BASE_URL = http:/$()/127.0.0.1:9000

@@ -1,0 +1,10 @@
+// Shared Tempani build settings. Override per-environment values in Debug/Release
+// or via Xcode scheme environment / CI secrets — never commit private keys.
+
+TEMPANI_API_ENVIRONMENT = development
+TEMPANI_API_BASE_URL = http:/$()/127.0.0.1:9000
+// Publishable key is public (same class as NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY).
+TEMPANI_PUBLISHABLE_API_KEY = pk_3c4605ca67d56fcfb9963b191a75306c4f20141d0047added31ded56300ad1d5
+
+IPHONEOS_DEPLOYMENT_TARGET = 17.0
+SWIFT_VERSION = 5.0
