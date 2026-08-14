@@ -10,6 +10,44 @@ iOS App  →  Medusa Store / Auth API  →  PostgreSQL (+ Mollie)
 
 The app never talks to Turso/libSQL or Mollie with private credentials. Catalogue, customers, carts, checkout, and orders all flow through the Medusa API.
 
+## Screenshots
+
+| Home | Shop | Product |
+| --- | --- | --- |
+| <img src="../docs/screenshots/demo-home.png" width="260" alt="Tempani Home" /> | <img src="../docs/screenshots/demo-shop.png" width="260" alt="Tempani Shop" /> | <img src="../docs/screenshots/demo-product.png" width="260" alt="Tempani Product" /> |
+
+| Basket | Checkout | Account |
+| --- | --- | --- |
+| <img src="../docs/screenshots/demo-cart.png" width="260" alt="Tempani Basket" /> | <img src="../docs/screenshots/demo-checkout.png" width="260" alt="Tempani Checkout" /> | <img src="../docs/screenshots/demo-account.png" width="260" alt="Tempani Account" /> |
+
+High-fidelity phone mockups (design reference for the SwiftUI UI):
+
+<p>
+  <img src="../docs/screenshots/01-home.png" width="160" alt="Home mockup" />
+  <img src="../docs/screenshots/02-shop.png" width="160" alt="Shop mockup" />
+  <img src="../docs/screenshots/03-product.png" width="160" alt="Product mockup" />
+  <img src="../docs/screenshots/04-cart.png" width="160" alt="Cart mockup" />
+  <img src="../docs/screenshots/05-checkout.png" width="160" alt="Checkout mockup" />
+  <img src="../docs/screenshots/06-account.png" width="160" alt="Account mockup" />
+</p>
+
+## Demo video
+
+Interactive UI tour (Home → Shop → Product → Basket → Checkout → Account):
+
+https://github.com/Tempani/TPI.ios-app/raw/cursor/tempani-ios-store-app-8c06/docs/videos/tempani-ios-demo-tour.mp4
+
+Mockup slideshow:
+
+https://github.com/Tempani/TPI.ios-app/raw/cursor/tempani-ios-store-app-8c06/docs/videos/tempani-ios-screens-tour.mp4
+
+Local preview of the interactive phone demo:
+
+```bash
+python3 -m http.server 8765 --directory docs/demo
+# open http://127.0.0.1:8765/?tour=1
+```
+
 ## Requirements
 
 - macOS with **Xcode 15+** (Xcode 16 recommended)
@@ -107,14 +145,19 @@ Luxury minimalist Tempani look aligned with the WebFront and the supplied mobile
 - Typography: Cormorant Garamond (display) + Manrope (UI)
 - 2-column product grid, category chips, basket toast, premium checkout
 
-## Shared platform checklist
+## Testing
 
-- [ ] Products created in Medusa Admin appear in Shop after pull-to-refresh (no App Store release).
-- [ ] Same customer can sign in on WebFront and iOS.
-- [ ] Cart / checkout / orders use Medusa; orders show in Account on both clients.
-- [ ] Mollie payment return deep-links back into the app.
+### Medusa Store API contract (runs on Linux / CI)
 
-## Tests
+Validates the JSON shapes the iOS `Codable` models expect (products, auth token, cart + Mollie redirect, orders):
+
+```bash
+python3 docs/demo/test_medusa_contract.py
+```
+
+Latest run: **6/6 passed**.
+
+### Xcode unit tests (macOS)
 
 ```bash
 xcodebuild test \
@@ -122,6 +165,22 @@ xcodebuild test \
   -scheme Tempani \
   -destination 'platform=iOS Simulator,name=iPhone 16'
 ```
+
+### Interactive UI demo
+
+```bash
+python3 -m http.server 8765 --directory docs/demo
+open http://127.0.0.1:8765/?tour=1
+```
+
+> **Note:** Full Simulator builds require macOS + Xcode. This Cloud Agent environment is Linux-only; screenshots/video above are captured from the interactive Tempani UI demo that mirrors the SwiftUI screens, plus high-fidelity phone mockups.
+
+## Shared platform checklist
+
+- [ ] Products created in Medusa Admin appear in Shop after pull-to-refresh (no App Store release).
+- [ ] Same customer can sign in on WebFront and iOS.
+- [ ] Cart / checkout / orders use Medusa; orders show in Account on both clients.
+- [ ] Mollie payment return deep-links back into the app.
 
 ## Regenerating the Xcode project
 

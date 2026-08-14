@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tempani iOS — Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f6f5f2;
+      --blush: #f3e8eb;
+      --ink: #141414;
+      --muted: #6b6b6b;
+      --accent: #6b1e2a;
+      --border: #e5e5e5;
+      --success: #2f6b4f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 20% 0%, #2a1218 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 100%, #1a1a1a 0%, transparent 45%),
+        #0c0c0c;
+      color: var(--ink);
+      font-family: Manrope, system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 24px 80px;
+      gap: 28px;
+    }
+    h1.page-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      color: #fff;
+      font-weight: 500;
+      font-size: 42px;
+      letter-spacing: 0.02em;
+    }
+    .subtitle {
+      color: rgba(255,255,255,0.65);
+      font-size: 14px;
+      max-width: 640px;
+      text-align: center;
+      line-height: 1.5;
+    }
+    .stage {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 36px;
+      justify-content: center;
+      align-items: flex-start;
+      width: 100%;
+      max-width: 1400px;
+    }
+    .phone-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .phone-label {
+      color: rgba(255,255,255,0.8);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .phone {
+      width: 390px;
+      height: 844px;
+      background: var(--bg);
+      border-radius: 44px;
+      overflow: hidden;
+      position: relative;
+      box-shadow:
+        0 0 0 10px #1a1a1a,
+        0 0 0 12px #333,
+        0 40px 80px rgba(0,0,0,0.55);
+    }
+    .phone.interactive { cursor: default; }
+    .notch {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 34px;
+      background: #111;
+      border-radius: 20px;
+      z-index: 50;
+    }
+    .status {
+      height: 54px;
+      padding: 18px 28px 0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      position: relative;
+      z-index: 40;
+      background: transparent;
+    }
+    .screen {
+      height: calc(100% - 54px - 72px);
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+      background: var(--bg);
+    }
+    .screen.active { display: flex; }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 20px 12px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .nav .brand {
+      letter-spacing: 0.28em;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+    .tabbar {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 72px;
+      border-top: 1px solid var(--border);
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(12px);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      padding-bottom: 10px;
+      z-index: 40;
+    }
+    .tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      color: var(--muted);
+      background: none;
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .tab.active { color: var(--accent); }
+    .tab svg { width: 22px; height: 22px; }
+    .badge {
+      position: absolute;
+      top: -4px; right: -8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 9px;
+      min-width: 16px;
+      height: 16px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+    .icon-wrap { position: relative; }
+
+    /* Home */
+    .hero {
+      height: 360px;
+      background:
+        linear-gradient(to top, rgba(0,0,0,0.55), transparent 55%),
+        url("https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=1200&q=80") center/cover;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+      gap: 10px;
+    }
+    .hero h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 48px;
+      font-weight: 500;
+      line-height: 1;
+    }
+    .hero p { font-size: 13px; opacity: 0.9; max-width: 240px; }
+    .cta {
+      align-self: flex-start;
+      margin-top: 6px;
+      padding: 10px 14px;
+      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .section { padding: 22px 20px 0; }
+    .section h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 28px;
+      font-weight: 500;
+    }
+    .section .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .cats {
+      display: flex;
+      gap: 12px;
+      overflow: auto;
+      padding: 14px 20px 0;
+      scrollbar-width: none;
+    }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat {
+      min-width: 132px;
+    }
+    .cat .tile {
+      height: 96px;
+      background: var(--surface);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 28px;
+    }
+    .cat span { display: block; margin-top: 8px; font-size: 13px; font-weight: 500; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 14px;
+      padding: 18px 20px 24px;
+    }
+    .card .img {
+      height: 150px;
+      background: var(--surface) center/contain no-repeat;
+      border-radius: 16px;
+      position: relative;
+    }
+    .pill {
+      position: absolute;
+      top: 10px; left: 10px;
+      background: var(--blush);
+      color: var(--accent);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 5px 8px;
+      border-radius: 999px;
+    }
+    .card .name { margin-top: 10px; font-size: 13px; font-weight: 500; line-height: 1.3; }
+    .card .each { color: var(--muted); font-size: 11px; margin-top: 3px; }
+    .card .price { font-size: 16px; font-weight: 700; margin-top: 2px; }
+    .card .row { display: flex; justify-content: flex-end; margin-top: 8px; }
+    .add {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(107,30,42,0.28);
+    }
+
+    /* Shop chips */
+    .search {
+      margin: 8px 20px 0;
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 14px;
+      align-items: center;
+    }
+    .chips {
+      display: flex;
+      gap: 18px;
+      padding: 14px 20px;
+      overflow: auto;
+      scrollbar-width: none;
+      border-bottom: 1px solid var(--border);
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      background: none;
+      border: 0;
+      font: inherit;
+      font-size: 13px;
+      color: var(--muted);
+      padding-bottom: 8px;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip.on {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: var(--accent);
+    }
+
+    /* Product detail */
+    .pdimg {
+      height: 300px;
+      background: var(--surface) center/contain no-repeat;
+    }
+    .pdbody { padding: 18px 20px 100px; overflow: auto; }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .pdbody h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 34px;
+      font-weight: 500;
+      margin-top: 6px;
+    }
+    .pdprice { font-size: 22px; font-weight: 700; margin-top: 8px; }
+    .stock { color: var(--success); font-size: 12px; font-weight: 600; margin-top: 6px; }
+    .desc { color: var(--muted); font-size: 14px; line-height: 1.55; margin-top: 16px; }
+    .specs { display: flex; gap: 24px; margin-top: 20px; }
+    .specs small {
+      display: block;
+      color: var(--accent);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .specs strong { font-size: 18px; }
+    .footer-bar {
+      position: absolute;
+      left: 0; right: 0; bottom: 72px;
+      padding: 12px 20px;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(10px);
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      border-top: 1px solid var(--border);
+    }
+    .qty {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+    }
+    .qty button {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--surface);
+      cursor: pointer;
+    }
+    .primary {
+      flex: 1;
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 14px;
+      padding: 14px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* Cart */
+    .line {
+      display: flex;
+      gap: 12px;
+      padding: 14px 20px;
+      align-items: flex-start;
+    }
+    .line .thumb {
+      width: 78px; height: 100px;
+      background: var(--surface) center/contain no-repeat;
+      border-radius: 12px;
+    }
+    .totals {
+      margin: 8px 20px 20px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .totals .row { display: flex; justify-content: space-between; color: var(--muted); }
+    .totals .row.total { color: var(--ink); font-weight: 700; font-size: 16px; margin-top: 6px; }
+    .checkout-btn {
+      margin: 0 20px 20px;
+      width: calc(100% - 40px);
+    }
+
+    /* Account / checkout */
+    .panel {
+      margin: 12px 20px;
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .panel h4 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 22px;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .field {
+      background: #fff;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .field label {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .pay-option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .check { color: var(--accent); font-size: 18px; }
+
+    .toast {
+      position: absolute;
+      left: 20px; right: 20px;
+      bottom: 88px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 999px;
+      padding: 14px 18px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      z-index: 60;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.2);
+      animation: rise 0.45s ease;
+    }
+    .toast.show { display: flex; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .scroll { overflow: auto; flex: 1; scrollbar-width: none; }
+    .scroll::-webkit-scrollbar { display: none; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+    .controls button {
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .controls button:hover { background: rgba(255,255,255,0.16); }
+    .note {
+      color: rgba(255,255,255,0.45);
+      font-size: 12px;
+      text-align: center;
+      max-width: 720px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <h1 class="page-title">Tempani</h1>
+  <p class="subtitle">Interactive preview of the native iOS shopping app — Medusa-connected catalogue, basket, Mollie checkout, and shared customer accounts.</p>
+
+  <div class="controls" id="globalControls">
+    <button data-goto="home">Home</button>
+    <button data-goto="shop">Shop</button>
+    <button data-goto="product">Product</button>
+    <button data-goto="cart">Basket</button>
+    <button data-goto="checkout">Checkout</button>
+    <button data-goto="account">Account</button>
+  </div>
+
+  <div class="stage">
+    <!-- Interactive phone -->
+    <div class="phone-wrap">
+      <div class="phone-label">Interactive demo</div>
+      <div class="phone interactive" id="phone">
+        <div class="notch"></div>
+        <div class="status"><span>9:41</span><span>●●● 100%</span></div>
+
+        <!-- HOME -->
+        <section class="screen active" data-screen="home">
+          <div class="scroll">
+            <div class="hero">
+              <h2>Tempani</h2>
+              <p>Luxury wine & lifestyle, curated with restraint.</p>
+              <button class="cta" data-goto="shop">Explore the selection</button>
+            </div>
+            <div class="section">
+              <h3>Browse</h3>
+              <p class="sub">Wine & lifestyle, curated with restraint.</p>
+            </div>
+            <div class="cats">
+              <div class="cat"><div class="tile">🍷</div><span>Red Wine</span></div>
+              <div class="cat"><div class="tile">🥂</div><span>White Wine</span></div>
+              <div class="cat"><div class="tile">✨</div><span>Sparkling</span></div>
+              <div class="cat"><div class="tile">🌿</div><span>Lifestyle</span></div>
+            </div>
+            <div class="section" style="display:flex;justify-content:space-between;align-items:end;">
+              <h3>Featured</h3>
+              <button class="chip on" data-goto="shop" style="border:0;padding:0;">Shop all</button>
+            </div>
+            <div class="grid">
+              <div class="card">
+                <div class="img" style="background-image:url('https://images.unsplash.com/photo-1584916201218-f4242ceb4809?auto=format&fit=crop&w=400&q=80')">
+                  <span class="pill">IN BASKET</span>
+                </div>
+                <div class="name">Tempani Estate Cabernet</div>
+                <div class="each">each, € 48.00</div>
+                <div class="price">€ 48.00</div>
+                <div class="row"><button class="add" data-add>+</button></div>
+              </div>
+              <div class="card">
+                <div class="img" style="background-image:url('https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=400&q=80')"></div>
+                <div class="name">Château Blanc Réserve</div>
+                <div class="each">each, € 36.00</div>
+                <div class="price">€ 36.00</div>
+                <div class="row"><button class="add" data-add>+</button></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SHOP -->
+        <section class="screen" data-screen="shop">
+          <div class="nav"><span></span><span>Shop</span><span>☰</span></div>
+          <div class="search">⌕ Find wines…</div>
+          <div class="chips">
+            <button class="chip on">All</button>
+            <button class="chip">Red Wine</button>
+            <button class="chip">White Wine</button>
+            <button class="chip">Sparkling</button>
+            <button class="chip">Rosé</button>
+          </div>
+          <div class="scroll">
+            <div class="grid">
+              <div class="card" data-goto="product">
+                <div class="img" style="background-image:url('https://images.unsplash.com/photo-1584916201218-f4242ceb4809?auto=format&fit=crop&w=400&q=80')"></div>
+                <div class="name">Tempani Estate Cabernet</div>
+                <div class="each">each, € 48.00</div>
+                <div class="price">€ 48.00</div>
+                <div class="row"><button class="add" data-add>+</button></div>
+              </div>
+              <div class="card">
+                <div class="img" style="background-image:url('https://images.unsplash.com/photo-1474722883778-792e7990302f?auto=format&fit=crop&w=400&q=80')"></div>
+                <div class="name">Rosé de Provence</div>
+                <div class="each">each, € 29.00</div>
+                <div class="price">€ 29.00</div>
+                <div class="row"><button class="add" data-add>+</button></div>
+              </div>
+              <div class="card">
+                <div class="img" style="background-image:url('https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=400&q=80')"></div>
+                <div class="name">Château Blanc Réserve</div>
+                <div class="each">each, € 36.00</div>
+                <div class="price">€ 36.00</div>
+                <div class="row"><button class="add" data-add>+</button></div>
+              </div>
+              <div class="card">
+                <div class="img" style="background-image:url('https://images.unsplash.com/photo-1569529465841-dfecdab7503b?auto=format&fit=crop&w=400&q=80')"></div>
+                <div class="name">Noir Sparkling Brut</div>
+                <div class="each">each, € 54.00</div>
+                <div class="price">€ 54.00</div>
+                <div class="row"><button class="add" data-add>+</button></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PRODUCT -->
+        <section class="screen" data-screen="product">
+          <div class="nav"><span data-goto="shop" style="cursor:pointer">‹</span><span></span><span>⌂</span></div>
+          <div class="scroll">
+            <div class="pdimg" style="background-image:url('https://images.unsplash.com/photo-1584916201218-f4242ceb4809?auto=format&fit=crop&w=800&q=80')"></div>
+            <div class="pdbody">
+              <div class="eyebrow">Estate Selection</div>
+              <h2>Tempani Estate Cabernet</h2>
+              <div class="pdprice">€ 48.00</div>
+              <div class="stock">In stock</div>
+              <p class="desc">A restrained Cabernet with dark berry depth, cedar polish, and a long, quiet finish — curated for the Tempani table.</p>
+              <div class="specs">
+                <div><small>Alcohol</small><strong>13.5%</strong></div>
+                <div><small>Volume</small><strong>750 ML</strong></div>
+                <div><small>PH</small><strong>3.6</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="footer-bar">
+            <div class="qty"><button>−</button><span>1</span><button>+</button></div>
+            <button class="primary" data-add>Add to bag</button>
+          </div>
+        </section>
+
+        <!-- CART -->
+        <section class="screen" data-screen="cart">
+          <div class="nav"><span></span><span>Basket</span><span></span></div>
+          <div class="scroll">
+            <div class="line">
+              <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1584916201218-f4242ceb4809?auto=format&fit=crop&w=200&q=80')"></div>
+              <div style="flex:1">
+                <div style="font-weight:500;font-size:14px">Tempani Estate Cabernet</div>
+                <div style="font-weight:700;margin-top:6px">€ 48.00</div>
+                <div class="qty" style="margin-top:10px"><button>−</button><span>1</span><button>+</button></div>
+              </div>
+            </div>
+            <div class="line">
+              <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=200&q=80')"></div>
+              <div style="flex:1">
+                <div style="font-weight:500;font-size:14px">Château Blanc Réserve</div>
+                <div style="font-weight:700;margin-top:6px">€ 36.00</div>
+                <div class="qty" style="margin-top:10px"><button>−</button><span>1</span><button>+</button></div>
+              </div>
+            </div>
+            <div class="totals">
+              <div class="row"><span>Subtotal</span><span>€ 84.00</span></div>
+              <div class="row"><span>Shipping</span><span>€ 10.00</span></div>
+              <div class="row total"><span>Total</span><span>€ 94.00</span></div>
+            </div>
+            <button class="primary checkout-btn" data-goto="checkout">Checkout</button>
+          </div>
+        </section>
+
+        <!-- CHECKOUT -->
+        <section class="screen" data-screen="checkout">
+          <div class="nav"><span data-goto="cart" style="cursor:pointer">‹</span><span>Checkout</span><span></span></div>
+          <div class="scroll">
+            <div class="panel">
+              <h4>Contact</h4>
+              <div class="field"><label>Email</label>christina@tempani.com</div>
+            </div>
+            <div class="panel">
+              <h4>Shipping</h4>
+              <div class="field"><label>Address</label>12 Estate Lane, Amsterdam</div>
+              <div class="pay-option"><div><strong>Standard Shipping</strong><div style="color:var(--muted);font-size:12px">€ 10.00</div></div><span class="check">●</span></div>
+            </div>
+            <div class="panel">
+              <h4>Payment</h4>
+              <p style="font-size:12px;color:var(--muted);margin-bottom:10px">Processed by Mollie through Medusa — no private keys in the app.</p>
+              <div class="pay-option"><div><strong>iDEAL</strong><div style="color:var(--muted);font-size:12px">Mollie</div></div><span class="check">●</span></div>
+              <div class="pay-option"><div><strong>Card</strong><div style="color:var(--muted);font-size:12px">Mollie</div></div><span class="check">○</span></div>
+            </div>
+            <button class="primary checkout-btn" data-goto="account">Pay securely</button>
+          </div>
+        </section>
+
+        <!-- ACCOUNT -->
+        <section class="screen" data-screen="account">
+          <div class="nav"><span></span><span>Account</span><span></span></div>
+          <div class="scroll">
+            <div class="section">
+              <div class="eyebrow">Tempani</div>
+              <h3 style="margin-top:6px">Good day, Christina</h3>
+              <p class="sub">One Tempani account across WebFront and iOS.</p>
+            </div>
+            <div class="panel" style="margin-top:18px">
+              <div style="font-weight:600">Christina Vermeer</div>
+              <div style="color:var(--muted);font-size:13px;margin-top:4px">christina@tempani.com</div>
+            </div>
+            <div class="panel">
+              <div style="padding:8px 0;border-bottom:1px solid var(--border)">Orders</div>
+              <div style="padding:8px 0;border-bottom:1px solid var(--border)">Addresses</div>
+              <div style="padding:8px 0;border-bottom:1px solid var(--border)">Profile</div>
+              <div style="padding:8px 0">Wishlist</div>
+            </div>
+            <div class="panel">
+              <div style="font-size:12px;color:var(--muted);font-weight:600">API · Development</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:4px">http://127.0.0.1:9000</div>
+            </div>
+          </div>
+        </section>
+
+        <div class="toast" id="toast">
+          <span>✓ Added basket</span>
+          <span style="cursor:pointer" data-goto="cart">Open basket ›</span>
+        </div>
+
+        <nav class="tabbar">
+          <button class="tab active" data-goto="home">
+            <span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>
+            Home
+          </button>
+          <button class="tab" data-goto="shop">
+            <span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.6 13.2 12 21.8 3.4 13.2a5.4 5.4 0 0 1 7.6-7.6L12 6.6l.99-1a5.4 5.4 0 0 1 7.61 7.6z"/></svg></span>
+            Shop
+          </button>
+          <button class="tab" data-goto="cart">
+            <span class="icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg>
+              <span class="badge" id="badge">1</span>
+            </span>
+            Basket
+          </button>
+          <button class="tab" data-goto="account">
+            <span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h9v16l-4.5-3L6 20z"/></svg></span>
+            Saved
+          </button>
+          <button class="tab" data-goto="account">
+            <span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 19a7 7 0 0 1 14 0"/></svg></span>
+            Account
+          </button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <p class="note">Demo UI mirrors the Tempani iOS SwiftUI client. Live catalogue/auth/cart/checkout data is served by Medusa.js (same backend as WebFront). This preview is used for documentation screenshots and video when Xcode Simulator is unavailable in CI.</p>
+
+  <script>
+    const phone = document.getElementById('phone');
+    const toast = document.getElementById('toast');
+    const badge = document.getElementById('badge');
+    let count = 1;
+
+    function showScreen(name) {
+      phone.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.dataset.screen === name));
+      phone.querySelectorAll('.tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.goto === name || (name === 'product' && t.dataset.goto === 'shop') || (name === 'checkout' && t.dataset.goto === 'cart'));
+      });
+      history.replaceState(null, '', '#' + name);
+    }
+
+    document.body.addEventListener('click', (e) => {
+      const goto = e.target.closest('[data-goto]');
+      if (goto) {
+        showScreen(goto.dataset.goto);
+        return;
+      }
+      if (e.target.closest('[data-add]')) {
+        count += 1;
+        badge.textContent = String(count);
+        toast.classList.add('show');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+      const chip = e.target.closest('.chip');
+      if (chip && chip.parentElement?.classList.contains('chips')) {
+        chip.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+        chip.classList.add('on');
+      }
+    });
+
+    const initial = location.hash.replace('#', '') || 'home';
+    showScreen(initial);
+
+    // Auto-tour for video capture when ?tour=1
+    if (new URLSearchParams(location.search).has('tour')) {
+      const sequence = ['home', 'shop', 'product', 'cart', 'checkout', 'account'];
+      let i = 0;
+      showScreen(sequence[0]);
+      setInterval(() => {
+        i = (i + 1) % sequence.length;
+        showScreen(sequence[i]);
+        if (sequence[i] === 'product') {
+          count += 1;
+          badge.textContent = String(count);
+          toast.classList.add('show');
+          setTimeout(() => toast.classList.remove('show'), 1600);
+        }
+      }, 2200);
+    }
+  </script>
+</body>
+</html>

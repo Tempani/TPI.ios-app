@@ -26,6 +26,13 @@ Package.resolved
 **/Secrets.xcconfig
 **/Local.xcconfig
 
+# Large / local media scratch
+*.raw.mp4
+docs/videos/*.raw.*
+
 # Cursor / tooling
 .cursor/
 scripts/__pycache__/
+__pycache__/
+*.pyc
+/tmp/
