@@ -1,0 +1,672 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		7CDA0C789D7A4B768FA635FC /* TempaniApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE9661F9E0104F9A95ADA63C /* TempaniApp.swift */; };
+		ED7FD62D0DF64141BA7A8040 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 003096A29BDD40ED96B3F1F2 /* AppConfig.swift */; };
+		E6BD5B33532A43F7B2EF71BF /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2DC530932E74E8EB54E4D11 /* AppEnvironment.swift */; };
+		4F20F25981A047B8A767F4BD /* TempaniTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53DF1FFDA96C4F0C93989854 /* TempaniTheme.swift */; };
+		AD637F8817184B9298B01352 /* CatalogueCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E536DAEDD314BE6AE96AE25 /* CatalogueCache.swift */; };
+		C780382FEDB34786A7CE2CC5 /* APIError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 440348DFDE184792AEBDE7A3 /* APIError.swift */; };
+		7EFF9304E2DF47B5A85A81DB /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF06A4127A6F4BA0A6F39B75 /* APIClient.swift */; };
+		E3BD5913EC8C450B8B659CCE /* MoneyFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FC1279B566D4EFABF35DC33 /* MoneyFormatter.swift */; };
+		892E1816FD4949DBA5DA1A16 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC871B65FB014F30A47DD670 /* KeychainStore.swift */; };
+		D28E6523432E40A5B20376FD /* LocalStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE2A5608EE98467CA7817B4C /* LocalStore.swift */; };
+		4361508AEBDF4125A735B9DB /* StoreModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 608816376A1644809B43C456 /* StoreModels.swift */; };
+		8EA66867C97447D3B5D18D0D /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCE836FADCD44EF881070C4B /* AuthService.swift */; };
+		27578100C2834C37A0842629 /* CartService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 220C4AA192884E7587187F26 /* CartService.swift */; };
+		4B78924416854A66A3972095 /* CheckoutService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB964798DC1B432686EFBDA2 /* CheckoutService.swift */; };
+		620A9C21440E4DB68D286A3D /* OrderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32EC3561B8404C99AD8E39A3 /* OrderService.swift */; };
+		AD1AB4A16DF24FAA9F5708AC /* ProductService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D9E10BA5B924692AAD2042E /* ProductService.swift */; };
+		596E2CDA20B146EB9651A153 /* RegionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4E6EEE8316547179FFF0C77 /* RegionService.swift */; };
+		5FC719E260E1413EBF00C86F /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA3B3A85F9744D3390BB2E40 /* AppStore.swift */; };
+		06D348405445438EA3CDBBF3 /* FeatureViewModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CDB88B096C84044BF4050ED /* FeatureViewModels.swift */; };
+		E1EFDCE23C674356B8478D79 /* AccountView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C90BD509EFBB4A66A089368D /* AccountView.swift */; };
+		956CD784E27E49C295341EA4 /* CartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB54B8E9D6A54C548A505081 /* CartView.swift */; };
+		08FE00C39CBD45E69EE19C19 /* CheckoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0120AC7FD918451CBB0A2FFE /* CheckoutView.swift */; };
+		5DC60444AE2148E59AF03B0D /* SharedComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA0498B0C90410DACF4CCBE /* SharedComponents.swift */; };
+		5879A919C4CE4C838FC2446C /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 668AED023F7F4661A0978D57 /* HomeView.swift */; };
+		6C6DAD7564E44B0E8FB894D5 /* ProductDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34E546AB6A844E6FAEA7DEA3 /* ProductDetailView.swift */; };
+		F867EF90826B433EB33DF775 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB5C232ABDD34E21BDB7B2D0 /* RootTabView.swift */; };
+		7FF388FFF1134FDEB35022FA /* ShopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABDF3C445D3415B884B319F /* ShopView.swift */; };
+		688D2D331B3B4DE9A9E68D28 /* CormorantGaramond-400.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5144A3A0D1F74323AF8999A2 /* CormorantGaramond-400.ttf */; };
+		9EA56C4BE88244018CF316C7 /* CormorantGaramond-500.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F67E1648B9784D8EA93C25F4 /* CormorantGaramond-500.ttf */; };
+		B85B1384E158432E9B6D05F4 /* CormorantGaramond-600.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9F7292513EF14B5D920F3A33 /* CormorantGaramond-600.ttf */; };
+		9B53C8D295CB4497B1E4AD7B /* CormorantGaramond-700.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 25A81CCD81B44690B0CB1B18 /* CormorantGaramond-700.ttf */; };
+		2DA677178EC14E9583F0C360 /* Manrope-400.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9CBE912F84ED4D2FAF0153C5 /* Manrope-400.ttf */; };
+		0350A00676214826BB1180AD /* Manrope-500.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FFA527254AC844CAB3A938A4 /* Manrope-500.ttf */; };
+		2417A8AF0F3D4FA69224FDB5 /* Manrope-600.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4CD5840FD54D46EC8B7E34F3 /* Manrope-600.ttf */; };
+		7B0DCA65D4464D9B8B3022A1 /* Manrope-700.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8CCA13F12DF24B51BB60CFD7 /* Manrope-700.ttf */; };
+		2116B180E9F142A5BE0533FD /* Manrope-800.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1FCD325A9E2A4D008B832D8D /* Manrope-800.ttf */; };
+		6F9CD262C91D486A80817A5C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 362F0E1394884F908EA9C218 /* Assets.xcassets */; };
+		DBD1F95CFFDE4437BCD90EB3 /* StoreModelsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F54D92157EAE46F890121AA9 /* StoreModelsTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		9BF02709A597487A93C6C7E2 /* Tempani.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Tempani.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1BF973385B7E44FEA5CA9B71 /* TempaniTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TempaniTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BE9661F9E0104F9A95ADA63C /* TempaniApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TempaniApp.swift; sourceTree = "<group>"; };
+		003096A29BDD40ED96B3F1F2 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+		A2DC530932E74E8EB54E4D11 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
+		53DF1FFDA96C4F0C93989854 /* TempaniTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TempaniTheme.swift; sourceTree = "<group>"; };
+		7E536DAEDD314BE6AE96AE25 /* CatalogueCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogueCache.swift; sourceTree = "<group>"; };
+		440348DFDE184792AEBDE7A3 /* APIError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIError.swift; sourceTree = "<group>"; };
+		DF06A4127A6F4BA0A6F39B75 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		5FC1279B566D4EFABF35DC33 /* MoneyFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoneyFormatter.swift; sourceTree = "<group>"; };
+		BC871B65FB014F30A47DD670 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		CE2A5608EE98467CA7817B4C /* LocalStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalStore.swift; sourceTree = "<group>"; };
+		608816376A1644809B43C456 /* StoreModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreModels.swift; sourceTree = "<group>"; };
+		FCE836FADCD44EF881070C4B /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
+		220C4AA192884E7587187F26 /* CartService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartService.swift; sourceTree = "<group>"; };
+		DB964798DC1B432686EFBDA2 /* CheckoutService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckoutService.swift; sourceTree = "<group>"; };
+		32EC3561B8404C99AD8E39A3 /* OrderService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderService.swift; sourceTree = "<group>"; };
+		7D9E10BA5B924692AAD2042E /* ProductService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductService.swift; sourceTree = "<group>"; };
+		B4E6EEE8316547179FFF0C77 /* RegionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegionService.swift; sourceTree = "<group>"; };
+		BA3B3A85F9744D3390BB2E40 /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
+		1CDB88B096C84044BF4050ED /* FeatureViewModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeatureViewModels.swift; sourceTree = "<group>"; };
+		C90BD509EFBB4A66A089368D /* AccountView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountView.swift; sourceTree = "<group>"; };
+		AB54B8E9D6A54C548A505081 /* CartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartView.swift; sourceTree = "<group>"; };
+		0120AC7FD918451CBB0A2FFE /* CheckoutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckoutView.swift; sourceTree = "<group>"; };
+		4CA0498B0C90410DACF4CCBE /* SharedComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedComponents.swift; sourceTree = "<group>"; };
+		668AED023F7F4661A0978D57 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		34E546AB6A844E6FAEA7DEA3 /* ProductDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductDetailView.swift; sourceTree = "<group>"; };
+		AB5C232ABDD34E21BDB7B2D0 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
+		AABDF3C445D3415B884B319F /* ShopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShopView.swift; sourceTree = "<group>"; };
+		F54D92157EAE46F890121AA9 /* StoreModelsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreModelsTests.swift; sourceTree = "<group>"; };
+		5144A3A0D1F74323AF8999A2 /* CormorantGaramond-400.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = CormorantGaramond-400.ttf; sourceTree = "<group>"; };
+		F67E1648B9784D8EA93C25F4 /* CormorantGaramond-500.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = CormorantGaramond-500.ttf; sourceTree = "<group>"; };
+		9F7292513EF14B5D920F3A33 /* CormorantGaramond-600.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = CormorantGaramond-600.ttf; sourceTree = "<group>"; };
+		25A81CCD81B44690B0CB1B18 /* CormorantGaramond-700.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = CormorantGaramond-700.ttf; sourceTree = "<group>"; };
+		9CBE912F84ED4D2FAF0153C5 /* Manrope-400.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Manrope-400.ttf; sourceTree = "<group>"; };
+		FFA527254AC844CAB3A938A4 /* Manrope-500.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Manrope-500.ttf; sourceTree = "<group>"; };
+		4CD5840FD54D46EC8B7E34F3 /* Manrope-600.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Manrope-600.ttf; sourceTree = "<group>"; };
+		8CCA13F12DF24B51BB60CFD7 /* Manrope-700.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Manrope-700.ttf; sourceTree = "<group>"; };
+		1FCD325A9E2A4D008B832D8D /* Manrope-800.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Manrope-800.ttf; sourceTree = "<group>"; };
+		362F0E1394884F908EA9C218 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		78B00A392F3C4E8BA57438F4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B598BC6F1ACA4B0E81C8211E /* Tempani.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Tempani.entitlements; sourceTree = "<group>"; };
+		E99855BE7DA44224BFD430BF /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
+		2619CD782A5C4B3A95CC977E /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
+		0723767AC4FC456A9D7DF98B /* Shared.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Shared.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		876392B31E5C4F72A73F9558 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1F69C33A09E34687B4C65405 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		F0BB012B92E24F2C9E0252D6 = {
+			isa = PBXGroup;
+			children = (
+				E706F1C0988344D09FEFA7A8 /* Tempani */,
+				39B8AB948AE34399AA4F263D /* TempaniTests */,
+				584AD5D96D6941F59E9AABAA /* Config */,
+				377D4AC94581451EB0284D8F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		377D4AC94581451EB0284D8F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9BF02709A597487A93C6C7E2 /* Tempani.app */,
+				1BF973385B7E44FEA5CA9B71 /* TempaniTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E706F1C0988344D09FEFA7A8 /* Tempani */ = {
+			isa = PBXGroup;
+			children = (
+				BCF8FFE15E554D20A67B14CD /* App */,
+				564B744CD122484CABA26F20 /* Configuration */,
+				A3D6BE104ABE428399B9C487 /* Core */,
+				9C49EE9B6E6B4EBC9BF2810A /* Models */,
+				D382694838994C43B5FBAF23 /* Services */,
+				151361A4119C49E5A3C5390B /* ViewModels */,
+				C2DEEBAA659F422B980BA2A2 /* Views */,
+				8B9D41D1D5FB4EC89D1C8691 /* Resources */,
+				78B00A392F3C4E8BA57438F4 /* Info.plist */,
+				B598BC6F1ACA4B0E81C8211E /* Tempani.entitlements */,
+			);
+			path = Tempani;
+			sourceTree = "<group>";
+		};
+		BCF8FFE15E554D20A67B14CD /* App */ = {
+			isa = PBXGroup;
+			children = (
+				BE9661F9E0104F9A95ADA63C /* TempaniApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		564B744CD122484CABA26F20 /* Configuration */ = {
+			isa = PBXGroup;
+			children = (
+				003096A29BDD40ED96B3F1F2 /* AppConfig.swift */,
+				A2DC530932E74E8EB54E4D11 /* AppEnvironment.swift */,
+				53DF1FFDA96C4F0C93989854 /* TempaniTheme.swift */,
+			);
+			path = Configuration;
+			sourceTree = "<group>";
+		};
+		A3D6BE104ABE428399B9C487 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				E8F8170DA2BA4635941F15C7 /* Cache */,
+				2B30CBCADBE040189B4E57F8 /* Errors */,
+				3B7709AA4FA44739AC03351B /* Networking */,
+				9DBC558530CF4EBB81829601 /* Storage */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		E8F8170DA2BA4635941F15C7 /* Cache */ = {
+			isa = PBXGroup;
+			children = (
+				7E536DAEDD314BE6AE96AE25 /* CatalogueCache.swift */,
+			);
+			path = Cache;
+			sourceTree = "<group>";
+		};
+		2B30CBCADBE040189B4E57F8 /* Errors */ = {
+			isa = PBXGroup;
+			children = (
+				440348DFDE184792AEBDE7A3 /* APIError.swift */,
+			);
+			path = Errors;
+			sourceTree = "<group>";
+		};
+		3B7709AA4FA44739AC03351B /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				DF06A4127A6F4BA0A6F39B75 /* APIClient.swift */,
+				5FC1279B566D4EFABF35DC33 /* MoneyFormatter.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		9DBC558530CF4EBB81829601 /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				BC871B65FB014F30A47DD670 /* KeychainStore.swift */,
+				CE2A5608EE98467CA7817B4C /* LocalStore.swift */,
+			);
+			path = Storage;
+			sourceTree = "<group>";
+		};
+		9C49EE9B6E6B4EBC9BF2810A /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				608816376A1644809B43C456 /* StoreModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		D382694838994C43B5FBAF23 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				FCE836FADCD44EF881070C4B /* AuthService.swift */,
+				220C4AA192884E7587187F26 /* CartService.swift */,
+				DB964798DC1B432686EFBDA2 /* CheckoutService.swift */,
+				32EC3561B8404C99AD8E39A3 /* OrderService.swift */,
+				7D9E10BA5B924692AAD2042E /* ProductService.swift */,
+				B4E6EEE8316547179FFF0C77 /* RegionService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		151361A4119C49E5A3C5390B /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				BA3B3A85F9744D3390BB2E40 /* AppStore.swift */,
+				1CDB88B096C84044BF4050ED /* FeatureViewModels.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		C2DEEBAA659F422B980BA2A2 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				9E877D31FE534567874D8C6C /* Account */,
+				AE4269A3168D49D3901EC17A /* Cart */,
+				C19DCCAC9CEE470F8EADCAD8 /* Checkout */,
+				A20E1BDD9EB94B118C83213F /* Components */,
+				7711CBF8C5E440728CA6AC8B /* Home */,
+				3A07D18AF5AF407088359ACD /* Product */,
+				5D13323F8604420F805DDAB5 /* Shared */,
+				8300DDE3952240DFAF933DE1 /* Shop */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		9E877D31FE534567874D8C6C /* Account */ = {
+			isa = PBXGroup;
+			children = (
+				C90BD509EFBB4A66A089368D /* AccountView.swift */,
+			);
+			path = Account;
+			sourceTree = "<group>";
+		};
+		AE4269A3168D49D3901EC17A /* Cart */ = {
+			isa = PBXGroup;
+			children = (
+				AB54B8E9D6A54C548A505081 /* CartView.swift */,
+			);
+			path = Cart;
+			sourceTree = "<group>";
+		};
+		C19DCCAC9CEE470F8EADCAD8 /* Checkout */ = {
+			isa = PBXGroup;
+			children = (
+				0120AC7FD918451CBB0A2FFE /* CheckoutView.swift */,
+			);
+			path = Checkout;
+			sourceTree = "<group>";
+		};
+		A20E1BDD9EB94B118C83213F /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				4CA0498B0C90410DACF4CCBE /* SharedComponents.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		7711CBF8C5E440728CA6AC8B /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				668AED023F7F4661A0978D57 /* HomeView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		3A07D18AF5AF407088359ACD /* Product */ = {
+			isa = PBXGroup;
+			children = (
+				34E546AB6A844E6FAEA7DEA3 /* ProductDetailView.swift */,
+			);
+			path = Product;
+			sourceTree = "<group>";
+		};
+		5D13323F8604420F805DDAB5 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				AB5C232ABDD34E21BDB7B2D0 /* RootTabView.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		8300DDE3952240DFAF933DE1 /* Shop */ = {
+			isa = PBXGroup;
+			children = (
+				AABDF3C445D3415B884B319F /* ShopView.swift */,
+			);
+			path = Shop;
+			sourceTree = "<group>";
+		};
+		12DCE5B8D35042699C963222 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				5144A3A0D1F74323AF8999A2 /* CormorantGaramond-400.ttf */,
+				F67E1648B9784D8EA93C25F4 /* CormorantGaramond-500.ttf */,
+				9F7292513EF14B5D920F3A33 /* CormorantGaramond-600.ttf */,
+				25A81CCD81B44690B0CB1B18 /* CormorantGaramond-700.ttf */,
+				9CBE912F84ED4D2FAF0153C5 /* Manrope-400.ttf */,
+				FFA527254AC844CAB3A938A4 /* Manrope-500.ttf */,
+				4CD5840FD54D46EC8B7E34F3 /* Manrope-600.ttf */,
+				8CCA13F12DF24B51BB60CFD7 /* Manrope-700.ttf */,
+				1FCD325A9E2A4D008B832D8D /* Manrope-800.ttf */,
+			);
+			path = Fonts;
+			sourceTree = "<group>";
+		};
+		8B9D41D1D5FB4EC89D1C8691 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				12DCE5B8D35042699C963222 /* Fonts */,
+				362F0E1394884F908EA9C218 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		584AD5D96D6941F59E9AABAA /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				E99855BE7DA44224BFD430BF /* Debug.xcconfig */,
+				2619CD782A5C4B3A95CC977E /* Release.xcconfig */,
+				0723767AC4FC456A9D7DF98B /* Shared.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		39B8AB948AE34399AA4F263D /* TempaniTests */ = {
+			isa = PBXGroup;
+			children = (
+				F54D92157EAE46F890121AA9 /* StoreModelsTests.swift */,
+			);
+			path = TempaniTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3AF7C1E52164443DB00D2A37 /* Tempani */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AB3498F5534D464082961401 /* Build configuration list for PBXNativeTarget "Tempani" */;
+			buildPhases = (
+				DF4E24FDFF0A430588CA555E /* Sources */,
+				876392B31E5C4F72A73F9558 /* Frameworks */,
+				678DCD14F4ED46FFB79C8A6E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Tempani;
+			productName = Tempani;
+			productReference = 9BF02709A597487A93C6C7E2 /* Tempani.app */;
+			productType = "com.apple.product-type.application";
+		};
+		6E5A1985A62C417082806903 /* TempaniTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 13649E1481A2418CB4A8580D /* Build configuration list for PBXNativeTarget "TempaniTests" */;
+			buildPhases = (
+				42979AA9ABB145C3B599D618 /* Sources */,
+				1F69C33A09E34687B4C65405 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TempaniTests;
+			productName = TempaniTests;
+			productReference = 1BF973385B7E44FEA5CA9B71 /* TempaniTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8C60F26EB21540628B275B3F /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					3AF7C1E52164443DB00D2A37 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					6E5A1985A62C417082806903 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 3AF7C1E52164443DB00D2A37;
+					};
+				};
+			};
+			buildConfigurationList = 21A0A324E11447979504E52E /* Build configuration list for PBXProject "Tempani" */;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = F0BB012B92E24F2C9E0252D6;
+			productRefGroup = 377D4AC94581451EB0284D8F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3AF7C1E52164443DB00D2A37 /* Tempani */,
+				6E5A1985A62C417082806903 /* TempaniTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		678DCD14F4ED46FFB79C8A6E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				688D2D331B3B4DE9A9E68D28 /* CormorantGaramond-400.ttf in Resources */,
+				9EA56C4BE88244018CF316C7 /* CormorantGaramond-500.ttf in Resources */,
+				B85B1384E158432E9B6D05F4 /* CormorantGaramond-600.ttf in Resources */,
+				9B53C8D295CB4497B1E4AD7B /* CormorantGaramond-700.ttf in Resources */,
+				2DA677178EC14E9583F0C360 /* Manrope-400.ttf in Resources */,
+				0350A00676214826BB1180AD /* Manrope-500.ttf in Resources */,
+				2417A8AF0F3D4FA69224FDB5 /* Manrope-600.ttf in Resources */,
+				7B0DCA65D4464D9B8B3022A1 /* Manrope-700.ttf in Resources */,
+				2116B180E9F142A5BE0533FD /* Manrope-800.ttf in Resources */,
+				6F9CD262C91D486A80817A5C /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		DF4E24FDFF0A430588CA555E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7CDA0C789D7A4B768FA635FC /* TempaniApp.swift in Sources */,
+				ED7FD62D0DF64141BA7A8040 /* AppConfig.swift in Sources */,
+				E6BD5B33532A43F7B2EF71BF /* AppEnvironment.swift in Sources */,
+				4F20F25981A047B8A767F4BD /* TempaniTheme.swift in Sources */,
+				AD637F8817184B9298B01352 /* CatalogueCache.swift in Sources */,
+				C780382FEDB34786A7CE2CC5 /* APIError.swift in Sources */,
+				7EFF9304E2DF47B5A85A81DB /* APIClient.swift in Sources */,
+				E3BD5913EC8C450B8B659CCE /* MoneyFormatter.swift in Sources */,
+				892E1816FD4949DBA5DA1A16 /* KeychainStore.swift in Sources */,
+				D28E6523432E40A5B20376FD /* LocalStore.swift in Sources */,
+				4361508AEBDF4125A735B9DB /* StoreModels.swift in Sources */,
+				8EA66867C97447D3B5D18D0D /* AuthService.swift in Sources */,
+				27578100C2834C37A0842629 /* CartService.swift in Sources */,
+				4B78924416854A66A3972095 /* CheckoutService.swift in Sources */,
+				620A9C21440E4DB68D286A3D /* OrderService.swift in Sources */,
+				AD1AB4A16DF24FAA9F5708AC /* ProductService.swift in Sources */,
+				596E2CDA20B146EB9651A153 /* RegionService.swift in Sources */,
+				5FC719E260E1413EBF00C86F /* AppStore.swift in Sources */,
+				06D348405445438EA3CDBBF3 /* FeatureViewModels.swift in Sources */,
+				E1EFDCE23C674356B8478D79 /* AccountView.swift in Sources */,
+				956CD784E27E49C295341EA4 /* CartView.swift in Sources */,
+				08FE00C39CBD45E69EE19C19 /* CheckoutView.swift in Sources */,
+				5DC60444AE2148E59AF03B0D /* SharedComponents.swift in Sources */,
+				5879A919C4CE4C838FC2446C /* HomeView.swift in Sources */,
+				6C6DAD7564E44B0E8FB894D5 /* ProductDetailView.swift in Sources */,
+				F867EF90826B433EB33DF775 /* RootTabView.swift in Sources */,
+				7FF388FFF1134FDEB35022FA /* ShopView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		42979AA9ABB145C3B599D618 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DBD1F95CFFDE4437BCD90EB3 /* StoreModelsTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		92DE735DB37441DDA448171D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E99855BE7DA44224BFD430BF /* Debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		2C1A8C6A1AEB4CB69E8E44A3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 2619CD782A5C4B3A95CC977E /* Release.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		C3369871B73545DBA330366A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Tempani/Tempani.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Tempani/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Tempani;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tempani.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+
+			};
+			name = Debug;
+		};
+		697198BD90054C8795EB01F6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Tempani/Tempani.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Tempani/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Tempani;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tempani.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+
+			};
+			name = Release;
+		};
+		C803D5D0EF7A4497A521EF40 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tempani.ios.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Tempani.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Tempani";
+			};
+			name = Debug;
+		};
+		D45C6B63E96E4FC099B5CF8B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tempani.ios.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Tempani.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Tempani";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		21A0A324E11447979504E52E /* Build configuration list for PBXProject "Tempani" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				92DE735DB37441DDA448171D /* Debug */,
+				2C1A8C6A1AEB4CB69E8E44A3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AB3498F5534D464082961401 /* Build configuration list for PBXNativeTarget "Tempani" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C3369871B73545DBA330366A /* Debug */,
+				697198BD90054C8795EB01F6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		13649E1481A2418CB4A8580D /* Build configuration list for PBXNativeTarget "TempaniTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C803D5D0EF7A4497A521EF40 /* Debug */,
+				D45C6B63E96E4FC099B5CF8B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 8C60F26EB21540628B275B3F /* Project object */;
+}

@@ -1,0 +1,7 @@
+#include "Shared.xcconfig"
+
+// Production: set these via CI / xcconfig overlay or Info.plist build settings.
+TEMPANI_API_ENVIRONMENT = production
+TEMPANI_API_BASE_URL = https:/$()/api.tempani.com
+// Replace with the production publishable key before App Store release.
+TEMPANI_PUBLISHABLE_API_KEY =
